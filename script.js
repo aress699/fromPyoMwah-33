@@ -62,13 +62,13 @@ window.requestAnimationFrame =
         let fontSize = Math.min(width * 0.10, height * 0.15, 100);
 
         if (mobile) {
-            fontSize = Math.min(width * 0.105, height * 0.11, 58);
+            fontSize = Math.min(width * 0.14, height * 0.11, 65);
         }
 
         octx.textAlign = "center";
         octx.textBaseline = "middle";
-        octx.fillStyle = "#fa9aff";
-        octx.strokeStyle = "#c628ff";
+        octx.fillStyle = "#162657";
+        octx.strokeStyle = "#0c1250";
         octx.lineJoin = "round";
 
         octx.font = `900 ${fontSize}px Arial Black, sans-serif`;
@@ -78,14 +78,14 @@ window.requestAnimationFrame =
 
         octx.font = `900 ${fontSize * 0.75}px Arial Black, sans-serif`;
         octx.lineWidth = 3;
-        octx.strokeText("love pyo", width / 2, height * 0.60);
-        octx.fillText("love pyo", width / 2, height * 0.60);
+        octx.strokeText(" - love pyo", width / 2, height * 0.60);
+        octx.fillText(" - love pyo", width / 2, height * 0.60);
 
         const data = octx.getImageData(0, 0, width, height).data;
 
         const points = [];
 
-        const step = mobile ? 5 : 4;
+        const step = mobile ? 3 : 4;
 
         for (let y = 0; y < height; y += step) {
             for (let x = 0; x < width; x += step) {
@@ -113,7 +113,7 @@ window.requestAnimationFrame =
                 vx: 0,
                 vy: 0,
                 q: i,
-                speed: rand() + 3.5,
+                speed: rand() + 0.5,
                 force: 0.7 + rand() * 0.2,
                 f: `hsl(0, 100%, ${rand() * 20 + 30}%)`,
                 size: 2,
@@ -128,10 +128,13 @@ window.requestAnimationFrame =
         const y = height * (0.1 + rand() * 0.45);
 
         const colors = [
-            "153,235,233",
-            "255,40,70",
-            "221,134,195",
-            "255,180,190"
+            "255,79,163",
+            "180,77,255",
+            "255,209,102",
+            "255,150,210",
+            "140,100,255",
+            "80,220,255",
+            "255,209,102"
         ];
 
         const color = colors[Math.floor(rand() * colors.length)];
